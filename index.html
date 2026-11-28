@@ -20,7 +20,7 @@
 /* Layout: sötét „terminál” oldal, bal oldalon szöveg, jobbra élő volume-profile vászon; szekciók egy oszlopban, 1120px-es sínen */
 :root{
   --bg:#060807; --bg-2:#0c110e; --line:#1a241e; --fg:#f2f5f3; --muted:#98a69d;
-  --green:#3cff3c; --green-dim:#1f8a2a; --violet:#b06bff; --pink:#ff5fd2;
+  --green:#3cff3c; --green-dim:#1f8a2a; --violet:#cfd8d2; --pink:#3cff3c; --neg:#ff5a5a;
   --display:"Unbounded","Arial Black",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
@@ -44,7 +44,7 @@ p{margin:0}
 .btn-primary{background:var(--green);color:#041004;box-shadow:0 0 0 0 rgba(60,255,60,.0)}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 32px rgba(60,255,60,.35)}
 .btn-ghost{border-color:#2b3a31;color:var(--fg)}
-.btn-ghost:hover{border-color:var(--violet);box-shadow:0 0 24px rgba(176,107,255,.25)}
+.btn-ghost:hover{border-color:var(--violet);box-shadow:0 0 24px rgba(242,245,243,.25)}
 
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(6,8,7,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -57,7 +57,7 @@ p{margin:0}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:120%;background:radial-gradient(closest-side,rgba(176,107,255,.18),transparent 70%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:120%;background:radial-gradient(closest-side,rgba(242,245,243,.18),transparent 70%);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:72px 64px;position:relative}
 .hero h1{font-size:clamp(2.2rem,5.2vw,4rem);font-weight:800}
 .hero h1 em{font-style:normal;color:var(--green);text-shadow:0 0 28px rgba(60,255,60,.45)}
@@ -96,7 +96,7 @@ section{padding-block:96px}
 .slot{border-top:2px solid var(--green-dim);padding-top:18px;display:grid;gap:8px;min-width:0}
 .slot time{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
 .slot.live{border-top-color:var(--pink)}
-.slot.live time{color:var(--pink);text-shadow:0 0 18px rgba(255,95,210,.4)}
+.slot.live time{color:var(--pink);text-shadow:0 0 18px rgba(60,255,60,.35)}
 .slot p{color:var(--muted);font-size:.95rem}
 @media (max-width:800px){.day{grid-template-columns:1fr 1fr}}
 @media (max-width:460px){.day{grid-template-columns:1fr}}
@@ -105,7 +105,7 @@ section{padding-block:96px}
 .alert{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .dc{background:#111316;border:1px solid #23262c;border-radius:14px;padding:18px;font-size:.95rem;min-width:0}
 .dc .who{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.dc .av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--violet),var(--pink));flex:none}
+.dc .av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2b3a31,#0c110e);flex:none}
 .dc .name{font-weight:700}.dc .bot{font-size:.65rem;background:#5865f2;color:#fff;border-radius:4px;padding:1px 5px;margin-left:6px;font-weight:700;vertical-align:2px}
 .dc .when{color:#80848e;font-size:.78rem;margin-left:6px}
 .dc .msg{padding-left:46px;color:#dbdee1}
@@ -117,7 +117,7 @@ section{padding-block:96px}
 
 /* method */
 .method{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.term{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:10px;background:linear-gradient(180deg,rgba(176,107,255,.05),transparent 60%)}
+.term{border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:10px;background:linear-gradient(180deg,rgba(242,245,243,.05),transparent 60%)}
 .term h3{font-family:var(--mono);font-size:1rem;color:var(--green)}
 .term p{color:var(--muted);font-size:.97rem}
 @media (max-width:700px){.method{grid-template-columns:1fr}}
@@ -153,7 +153,7 @@ details p{margin-top:12px;color:var(--muted)}
 /* partners */
 .partners{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .partner{display:grid;gap:10px;align-content:start;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg-2);transition:border-color .2s,box-shadow .2s;min-width:0}
-.partner:hover{border-color:var(--violet);box-shadow:0 0 28px rgba(176,107,255,.18)}
+.partner:hover{border-color:var(--violet);box-shadow:0 0 28px rgba(242,245,243,.18)}
 .partner .tag{font-family:var(--mono);font-size:.74rem;color:var(--violet);letter-spacing:.06em}
 .partner p{color:var(--muted);font-size:.95rem}
 .partner .go{color:var(--green);font-weight:700;font-size:.92rem;margin-top:4px}
@@ -166,7 +166,7 @@ details p{margin-top:12px;color:var(--muted)}
 .plan .amount{font-family:var(--display);font-size:clamp(1.8rem,3.2vw,2.4rem);white-space:nowrap;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .plan .amount small{font-family:var(--body);font-size:.95rem;font-weight:600;color:var(--muted);margin-left:6px}
 .plan .btn{justify-content:center;margin-top:8px}
-.badge{position:absolute;top:-12px;right:20px;background:var(--pink);color:#1a0414;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px;box-shadow:0 0 18px rgba(255,95,210,.45)}
+.badge{position:absolute;top:-12px;right:20px;background:var(--green);color:#041004;font-weight:800;font-size:.78rem;padding:5px 12px;border-radius:999px;box-shadow:0 0 18px rgba(60,255,60,.4)}
 .incl{list-style:none;margin:0;padding:24px 8px 24px 20px;display:grid;gap:12px;align-content:center}
 .incl li{display:flex;gap:12px}
 .incl li::before{content:"";flex:none;width:9px;height:9px;margin-top:.55em;border-radius:2px;background:var(--green);box-shadow:0 0 10px var(--green)}
@@ -178,14 +178,14 @@ details p{margin-top:12px;color:var(--muted)}
 .stat{background:var(--bg);padding:20px;display:grid;gap:4px}
 .stat b{font-family:var(--mono);font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums}
 .stat span{color:var(--muted);font-size:.85rem}
-.pos{color:var(--green)}.neg{color:var(--pink)}
+.pos{color:var(--green)}.neg{color:var(--neg)}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
 .trades{width:100%;border-collapse:collapse;font-size:.92rem;min-width:720px}
 .trades th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:400}
 .trades td{padding:14px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .trades tr:last-child td{border-bottom:0}
 .chip{font-family:var(--mono);font-size:.75rem;border-radius:999px;padding:3px 10px;border:1px solid}
-.chip.open{color:var(--violet);border-color:#4a3466}.chip.closed{color:var(--muted);border-color:var(--line)}
+.chip.open{color:var(--violet);border-color:#3a4a40}.chip.closed{color:var(--muted);border-color:var(--line)}
 @media (max-width:700px){.stats{grid-template-columns:1fr 1fr}}
 /* videos */
 .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -198,7 +198,7 @@ details p{margin-top:12px;color:var(--muted)}
 @media (max-width:900px){.vids{grid-template-columns:1fr 1fr}}
 /* about */
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
-.portrait{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 0 0 1px rgba(176,107,255,.08),0 30px 60px rgba(0,0,0,.5)}
+.portrait{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 0 0 1px rgba(242,245,243,.08),0 30px 60px rgba(0,0,0,.5)}
 .social{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .social a{font-family:var(--mono);font-size:.82rem;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
 .social a:hover{border-color:var(--green);color:var(--green)}
@@ -248,7 +248,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
 .prow>div{min-width:0;flex:1 1 220px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .prow .pp small{font-size:.8rem}
 .prow .btn{margin-top:0;flex:0 0 auto}
-.badge2{font-size:.72rem;font-weight:700;background:var(--pink,#ff5fd2);color:#1a0414;border-radius:999px;padding:3px 10px}
+.badge2{font-size:.72rem;font-weight:700;background:var(--green);color:#041004;border-radius:999px;padding:3px 10px}
 .path.rec ul{margin-top:4px}
 .mstick{display:none}
 @media (max-width:720px){
@@ -344,21 +344,21 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
 
   <div class="ticker" aria-hidden="true">
     <div class="row">
-      <span><b>BTC</b> 65 000 POC fent <i>· 56 000 / 54 000 lent</i></span>
-      <span><b>NVDA</b> cél 178,73 $ <i>· fele itt, másik fele 186 $</i></span>
+      <span><b>BTC</b> 59 075 forduló pont <i>· 63 200 / 65 600 fent · 55 000 lent</i></span>
+      <span><b>NVDA</b> cél 178,73 $ <i>· +10% · alávétel 148,72 $</i></span>
       <span><b>TSM</b> cél 420,80 $ <i>· +10% · rávétel 364,16 $</i></span>
-      <span><b>Fed</b> dec. 9. <i>· a piac 25 bp emelést áraz</i></span>
+      <span><b>Fed</b> dec. 9. <i>· következő döntés, most 4,00%</i></span>
       <span><b>WTI</b> 85,2 $ kulcsszint <i>· a long elengedve</i></span>
-      <span><b>PCE</b> szerda 14:30 <i>· csütörtök zárva, péntek fél nap</i></span>
+      <span><b>EKB</b> dec. 17. <i>· a piac 25 bp emelést áraz</i></span>
       <span><b>BNY</b> cél 166,97 $ <i>· +10%</i></span>
       <span><b>ABEV</b> cél 3,06 $ <i>· +10%</i></span>
       <span><b>NUE</b> cél 269,62 $ <i>· +10% · alávétel 236,60 $</i></span>
-      <span><b>BTC</b> 65 000 POC fent <i>· 56 000 / 54 000 lent</i></span>
-      <span><b>NVDA</b> cél 178,73 $ <i>· fele itt, másik fele 186 $</i></span>
+      <span><b>BTC</b> 59 075 forduló pont <i>· 63 200 / 65 600 fent · 55 000 lent</i></span>
+      <span><b>NVDA</b> cél 178,73 $ <i>· +10% · alávétel 148,72 $</i></span>
       <span><b>TSM</b> cél 420,80 $ <i>· +10% · rávétel 364,16 $</i></span>
-      <span><b>Fed</b> dec. 9. <i>· a piac 25 bp emelést áraz</i></span>
+      <span><b>Fed</b> dec. 9. <i>· következő döntés, most 4,00%</i></span>
       <span><b>WTI</b> 85,2 $ kulcsszint <i>· a long elengedve</i></span>
-      <span><b>PCE</b> szerda 14:30 <i>· csütörtök zárva, péntek fél nap</i></span>
+      <span><b>EKB</b> dec. 17. <i>· a piac 25 bp emelést áraz</i></span>
       <span><b>BNY</b> cél 166,97 $ <i>· +10%</i></span>
       <span><b>ABEV</b> cél 3,06 $ <i>· +10%</i></span>
       <span><b>NUE</b> cél 269,62 $ <i>· +10% · alávétel 236,60 $</i></span>
@@ -550,10 +550,10 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
   f.addEventListener("submit",function(e){
     e.preventDefault();
     var v=document.getElementById("nl-email").value.trim(), t=(f.querySelector("input[name=nl-t]:checked")||{}).value;
-    if(!tmsValid(v)){ok.style.color="#ff5fd2";ok.textContent="Ez nem tűnik érvényes e-mail-címnek. Nézd meg még egyszer.";return;}
+    if(!tmsValid(v)){ok.style.color="#ff5a5a";ok.textContent="Ez nem tűnik érvényes e-mail-címnek. Nézd meg még egyszer.";return;}
     ok.style.color="";ok.textContent="Küldjük…";
     tmsSubscribe(v,t).then(function(){ok.textContent="Elküldtük az e-bookot – nyisd meg a leveled, és a gombbal töltsd le. (Ha nem látod, nézd meg a Promóciók mappát is.)";f.reset();})
-      .catch(function(){ok.style.color="#ff5fd2";ok.textContent="Valami hiba történt. Próbáld újra pár perc múlva.";});
+      .catch(function(){ok.style.color="#ff5a5a";ok.textContent="Valami hiba történt. Próbáld újra pár perc múlva.";});
   });
 
   // ---- nyílt pozíciónapló (frissítés: csak ezt a listát kell bővíteni)
@@ -561,8 +561,8 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     {t:'RBLX',name:'Roblox',dir:'Long 2x',open:'2026.09.14.',qty:'2,203 db',entry:'51,07 $',close:'53,82 $ (10.28.)',ret:10.75,status:'closed',asof:null},
     {t:'TSM',name:'Taiwan Semiconductor',dir:'Long',open:'2026.11.09.',qty:'3 db',entry:'382,55 $ (átlag)',close:null,ret:-7.64,status:'open',asof:'11.27. NY záró, Yahoo Finance'},
     {t:'NVDA',name:'NVIDIA',dir:'Long',open:'2026.11.09.',qty:'6 db',entry:'162,48 $ (átlag)',close:null,ret:-7.38,status:'open',asof:'11.27. NY záró, Yahoo Finance'},
-    {t:'BNY',name:'BNY Mellon',dir:'Long',open:'2026.11.09.',qty:'4 db',entry:'151,79 $',close:null,ret:-1.4,status:'open',asof:'11.27. NY záró, Yahoo Finance'},
-    {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,ret:3.6,status:'open',asof:'11.27. NY záró, Yahoo Finance'},
+    {t:'BNY',name:'BNY Mellon',dir:'Long',open:'2026.11.09.',qty:'4 db',entry:'151,79 $',close:null,ret:-1.40,status:'open',asof:'11.27. NY záró, Yahoo Finance'},
+    {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,ret:3.60,status:'open',asof:'11.27. NY záró, Yahoo Finance'},
     {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:null,ret:4.75,status:'open',asof:'11.27. NY záró, Yahoo Finance'}
   ];
   var tb=document.getElementById('trades');
@@ -582,7 +582,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
   // ---- volume profile vászon
   var c=document.getElementById('vp'); if(!c) return; var x=c.getContext('2d');
   var W=c.width,H=c.height, padL=40, padR=40, top=40, bot=60;
-  var G='#3cff3c', V='#b06bff', P='#ff5fd2', GRID='#16201a', TXT='#98a69d';
+  var G='#3cff3c', V='#cfd8d2', P='#f2f5f3', GRID='#16201a', TXT='#98a69d';
   // determinisztikus ár-útvonal
   var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
   var n=64, closes=[], p=78;
@@ -609,12 +609,12 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     // LVN sáv
     var lvnK=-1,lvnMin=1e9; for(var k=4;k<bins-4;k++){ if(k>poc+3 && vol[k]<lvnMin){lvnMin=vol[k];lvnK=k;} }
     if(lvnK>0){var y1=y(lo+(lvnK+2)*(hi-lo)/bins), y2=y(lo+(lvnK-1)*(hi-lo)/bins);
-      x.fillStyle='rgba(255,95,210,0.08)';x.fillRect(padL,y1,W-padR-padL,y2-y1);
+      x.fillStyle='rgba(242,245,243,0.05)';x.fillRect(padL,y1,W-padR-padL,y2-y1);
       x.fillStyle=P;x.font='600 22px "JetBrains Mono", monospace';x.fillText('LVN',padL+10,y1+26);}
     // profil oszlopok
     var bh=(H-top-bot)/bins;
     for(var k=0;k<bins;k++){var w=vol[k]/maxv*profW*e; var yy=y(lo+(k+1)*(hi-lo)/bins);
-      x.fillStyle = k===poc? G : (Math.abs(k-poc)<=8? 'rgba(176,107,255,0.75)':'rgba(176,107,255,0.35)');
+      x.fillStyle = k===poc? G : (Math.abs(k-poc)<=8? 'rgba(242,245,243,0.75)':'rgba(242,245,243,0.35)');
       x.fillRect(profX+profW-w,yy+1,w,bh-2);}
     // POC vonal
     var pocY=y(lo+(poc+.5)*(hi-lo)/bins);
@@ -689,10 +689,10 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&p.classList.contains("show"))hide();});
   var f=document.getElementById("nlpop-f"), ok=document.getElementById("nlpop-ok");
   f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("nlpop-e").value.trim(), t=(f.querySelector("input[name=nlpop-t]:checked")||{}).value;
-    if(!window.tmsValid||!tmsValid(v)){ok.style.color="#ff5fd2";ok.textContent="Ez nem tűnik érvényes e-mail-címnek.";return;}
+    if(!window.tmsValid||!tmsValid(v)){ok.style.color="#ff5a5a";ok.textContent="Ez nem tűnik érvényes e-mail-címnek.";return;}
     ok.style.color="";ok.textContent="Küldjük…";
     tmsSubscribe(v,t).then(function(){f.style.display="none";ok.style.color="var(--green)";ok.textContent="Elküldtük az e-bookot – nyisd meg a leveled, és a gombbal töltsd le. (Promóciók mappa!)";setTimeout(function(){p.classList.remove("show")},8000);})
-      .catch(function(){ok.style.color="#ff5fd2";ok.textContent="Valami hiba történt. Próbáld újra pár perc múlva.";});
+      .catch(function(){ok.style.color="#ff5a5a";ok.textContent="Valami hiba történt. Próbáld újra pár perc múlva.";});
   });
 })();
 </script>
