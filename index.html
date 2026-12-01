@@ -458,6 +458,8 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
       <div class="sec-head" style="margin-top:40px"><p class="eyebrow">Kockázat · szektor-kitettség</p><h3>Hol vagyunk tele, hol van még hely</h3><p>Saját szabályunk: egy szektorban legfeljebb 2 pozíció és a tőke 25%-a (2 750 $), egy részvényben legfeljebb 1 100 $, összesen legfeljebb 80% befektetve. Stopot nem használunk, a védelem a pozícióméret.</p></div>
       <div class="tablewrap"><table class="sect"><thead><tr><th>Szektor</th><th>Nyitott</th><th>Függő</th><th>Érték most</th><th>Ha minden teljesül</th><th>Keret (2 750 $)</th><th>Állapot</th></tr></thead><tbody id="sectors"></tbody></table></div>
       <div class="stats" id="sumstats" style="margin-top:16px"></div>
+      <div class="stats" id="rulestats" style="margin-top:12px"></div>
+      <p class="fine" style="margin-top:8px">Két szabály a szektorkorlát mellett: a pozíciók legalább harmada defenzív szektorban legyen (alapvető fogyasztás, egészségügy, közmű), és egy témából (pl. AI: chip, internet, szoftver) legfeljebb 2 pozíció lehet. A „ha minden teljesül” oszlopban a JPM és a PNC közül csak egy számít, mert az első teljesülő marad.</p>
     </div>
   </section>
 
@@ -607,6 +609,14 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
       var st=over?'<span class="tag-full">limit felett ('+nAfter+'/2)</span>':(full?'<span class="tag-full">tele ('+nAfter+'/2)</span>':'<span class="tag-ok">van hely ('+nAfter+'/2)</span>');
       var tr=document.createElement('tr');tr.innerHTML='<td><b>'+k+'</b></td><td class="mono">'+(o.open.join(', ')||'–')+'</td><td class="mono">'+(o.pend.join(', ')||'–')+'</td><td class="mono">'+Math.round(o.now).toLocaleString('hu-HU')+' $</td><td class="mono">'+Math.round(o.after).toLocaleString('hu-HU')+' $</td><td><div class="bar"><i class="'+(over?'warn':'')+'" style="width:'+pct+'%"></i></div></td><td>'+st+'</td>';sb.appendChild(tr);});
     document.getElementById('sumstats').innerHTML=[[Math.round(tot).toLocaleString('hu-HU')+' $','befektetve most ('+Math.round(tot/110)+'%)'],[Math.round(totA).toLocaleString('hu-HU')+' $','ha minden függő teljesül ('+Math.round(totA/110)+'%)'],['8 800 $','befektetési plafon (80%)'],['11 000 $','kereskedési tőke']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+    var DEF=['Alapvető fogyasztás','Egészségügy','Közmű'],AI=['TSM','NVDA','GOOGL','MU','AMD','META','MSFT'];
+    var nowPos=Object.keys(OPENVAL), sells=PENDING.filter(function(p){return p.val<0}).map(function(p){return p.t}), buys=PENDING.filter(function(p){return p.val>0}).map(function(p){return p.t}).filter(function(t){return t!=='PNC'});
+    var after=nowPos.filter(function(t){return sells.indexOf(t)<0}).concat(buys);
+    var secOf=function(t){return (OPENVAL[t]&&OPENVAL[t][1])||(PENDING.filter(function(p){return p.t===t})[0]||{}).sec};
+    var dN=nowPos.filter(function(t){return DEF.indexOf(secOf(t))>=0}).length, dA=after.filter(function(t){return DEF.indexOf(secOf(t))>=0}).length;
+    var aN=nowPos.filter(function(t){return AI.indexOf(t)>=0}).length, aA=after.filter(function(t){return AI.indexOf(t)>=0}).length;
+    var fmt=function(a,b,ok){return '<span class="'+(ok?'tag-ok':'tag-full')+'">'+a+'/'+b+'</span>'};
+    document.getElementById('rulestats').innerHTML=[[fmt(dN,nowPos.length,dN*3>=nowPos.length),'defenzív pozíció most (cél ≥ 1/3)'],[fmt(dA,after.length,dA*3>=after.length),'defenzív, ha minden teljesül'],[fmt(aN,2,aN<=2),'AI-téma most (max 2)'],[fmt(aA,2,aA<=2),'AI-téma, ha minden teljesül']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
     var closed=TRADES.filter(function(r){return r.status==='closed'&&r.ret!=null});
     var wins=closed.filter(function(r){return r.ret>0}).length;
     var avg=closed.length?closed.reduce(function(a,r){return a+r.ret},0)/closed.length:null;
