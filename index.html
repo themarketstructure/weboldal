@@ -186,6 +186,14 @@ details p{margin-top:12px;color:var(--muted)}
 .trades tr:last-child td{border-bottom:0}
 .chip{font-family:var(--mono);font-size:.75rem;border-radius:999px;padding:3px 10px;border:1px solid}
 .chip.open{color:var(--violet);border-color:#3a4a40}.chip.closed{color:var(--muted);border-color:var(--line)}
+.chip.pending{color:#f2f5f3;border-color:#3a4a40;border-style:dashed}
+.trades tr.grp td{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:18px 16px 8px;border-bottom:1px solid var(--line)}
+.sect{width:100%;border-collapse:collapse;font-size:.9rem;min-width:620px;margin-top:8px}
+.sect th{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:400}
+.sect td{padding:12px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:#3cff3c}.bar i.warn{background:#ff5a5a}
+.tag-full{color:#ff5a5a}.tag-ok{color:#3cff3c}
+
 @media (max-width:700px){.stats{grid-template-columns:1fr 1fr}}
 /* videos */
 .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -446,7 +454,10 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
       </div>
       <div class="stats" id="stats"></div>
       <div class="tablewrap"><table class="trades"><thead><tr><th>Eszköz</th><th>Irány</th><th>Nyitás</th><th>Mennyiség</th><th>Belépő</th><th>Zárás</th><th>Eredmény</th><th>Állapot</th></tr></thead><tbody id="trades"></tbody></table></div>
-      <p class="fine" style="margin-top:12px">Az eredmények saját számlánk valós pozícióiból származnak, díjak nélkül számolva. A múltbeli hozam nem garantálja a jövőbelit.</p>
+      <p class="fine" style="margin-top:12px">Az eredmények saját számlánk valós pozícióiból származnak, díjak nélkül számolva. A függő megbízások limitáras vételi és eladási megbízások, amelyek még nem teljesültek. A múltbeli hozam nem garantálja a jövőbelit. Nem befektetési tanács.</p>
+      <div class="sec-head" style="margin-top:40px"><p class="eyebrow">Kockázat · szektor-kitettség</p><h3>Hol vagyunk tele, hol van még hely</h3><p>Saját szabályunk: egy szektorban legfeljebb 2 pozíció és a tőke 25%-a (2 750 $), egy részvényben legfeljebb 1 100 $, összesen legfeljebb 80% befektetve. Stopot nem használunk, a védelem a pozícióméret.</p></div>
+      <div class="tablewrap"><table class="sect"><thead><tr><th>Szektor</th><th>Nyitott</th><th>Függő</th><th>Érték most</th><th>Ha minden teljesül</th><th>Keret (2 750 $)</th><th>Állapot</th></tr></thead><tbody id="sectors"></tbody></table></div>
+      <div class="stats" id="sumstats" style="margin-top:16px"></div>
     </div>
   </section>
 
@@ -565,11 +576,37 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,ret:2.16,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
     {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:null,ret:5.61,status:'open',asof:'11.30. NY záró, Yahoo Finance'}
   ];
+  // ---- függő megbízások (limit, még nem teljesült) – asof: Revolut, 2026.12.01. 10:51
+  var PENDING=[
+    {t:'GOOGL',name:'Alphabet',side:'Vétel',qty:'2 db',px:'294 $',val:588,sec:'Kommunikáció'},
+    {t:'JPM',name:'JPMorgan Chase',side:'Vétel',qty:'2 db',px:'323 $',val:646,sec:'Pénzügy'},
+    {t:'PNC',name:'PNC Financial',side:'Vétel',qty:'2 db',px:'211 $',val:422,sec:'Pénzügy'},
+    {t:'PM',name:'Philip Morris',side:'Vétel',qty:'3 db',px:'177 $',val:531,sec:'Alapvető fogyasztás'},
+    {t:'PFE',name:'Pfizer',side:'Vétel',qty:'20 db',px:'27 $',val:540,sec:'Egészségügy'},
+    {t:'NUE',name:'Nucor',side:'Eladás (célár)',qty:'2 db',px:'271 $',val:-525,sec:'Alapanyag'},
+    {t:'ABEV',name:'Ambev',side:'Eladás (célár)',qty:'100 db',px:'3,10 $',val:-284,sec:'Alapvető fogyasztás'}
+  ];
+  // nyitott pozíciók értéke (11.30. NY záró) és szektora
+  var OPENVAL={TSM:[1096,'Félvezető / AI-chip'],NVDA:[915,'Félvezető / AI-chip'],BNY:[593,'Pénzügy'],ABEV:[284,'Alapvető fogyasztás'],NUE:[525,'Alapanyag']};
   var tb=document.getElementById('trades');
   if(tb){TRADES.forEach(function(r){var tr=document.createElement('tr');
     var ret=r.ret==null?'–':'<span class="'+(r.ret>=0?'pos':'neg')+'">'+(r.ret>=0?'+':'')+r.ret.toFixed(2).replace('.',',')+'%</span>'+(r.status==='open'&&r.asof?' <span class="vd mono">('+r.asof+')</span>':'');
     tr.innerHTML='<td><b>'+r.t+'</b><br><span class="vd">'+r.name+'</span></td><td>'+r.dir+'</td><td class="mono">'+r.open+'</td><td class="mono">'+r.qty+'</td><td class="mono">'+(r.entry||'–')+'</td><td class="mono">'+(r.close||'–')+'</td><td class="mono">'+ret+'</td><td><span class="chip '+r.status+'">'+(r.status==='open'?'nyitott':'zárt')+'</span></td>';
     tb.appendChild(tr);});
+    var g=document.createElement('tr');g.className='grp';g.innerHTML='<td colspan="8">Függő megbízások · limit, még nem teljesült (Revolut, 12.01.)</td>';tb.appendChild(g);
+    PENDING.forEach(function(r){var tr=document.createElement('tr');
+      tr.innerHTML='<td><b>'+r.t+'</b><br><span class="vd">'+r.name+'</span></td><td>'+r.side+'</td><td class="mono">–</td><td class="mono">'+r.qty+'</td><td class="mono">'+(r.side==='Vétel'?r.px:'–')+'</td><td class="mono">'+(r.side==='Vétel'?'–':r.px)+'</td><td class="mono">–</td><td><span class="chip pending">függő</span></td>';tb.appendChild(tr);});
+    var S={};function add(sec){return S[sec]=S[sec]||{open:[],pend:[],now:0,after:0};}
+    Object.keys(OPENVAL).forEach(function(k){var o=add(OPENVAL[k][1]);o.open.push(k);o.now+=OPENVAL[k][0];o.after+=OPENVAL[k][0];});
+    PENDING.forEach(function(p){var o=add(p.sec);o.pend.push(p.t+(p.val<0?' (elad)':''));o.after+=p.val;});
+    var sb=document.getElementById('sectors'),tot=0,totA=0;
+    Object.keys(S).sort(function(a,b){return S[b].after-S[a].after}).forEach(function(k){var o=S[k];tot+=o.now;totA+=o.after;
+      var nAfter=o.open.length+o.pend.filter(function(x){return x.indexOf('elad')<0}).length-o.pend.filter(function(x){return x.indexOf('elad')>=0}).length;
+      var full=o.after>=2750||nAfter>=2, over=nAfter>2||o.after>2750;
+      var pct=Math.min(100,Math.round(o.after/2750*100));
+      var st=over?'<span class="tag-full">limit felett ('+nAfter+'/2)</span>':(full?'<span class="tag-full">tele ('+nAfter+'/2)</span>':'<span class="tag-ok">van hely ('+nAfter+'/2)</span>');
+      var tr=document.createElement('tr');tr.innerHTML='<td><b>'+k+'</b></td><td class="mono">'+(o.open.join(', ')||'–')+'</td><td class="mono">'+(o.pend.join(', ')||'–')+'</td><td class="mono">'+Math.round(o.now).toLocaleString('hu-HU')+' $</td><td class="mono">'+Math.round(o.after).toLocaleString('hu-HU')+' $</td><td><div class="bar"><i class="'+(over?'warn':'')+'" style="width:'+pct+'%"></i></div></td><td>'+st+'</td>';sb.appendChild(tr);});
+    document.getElementById('sumstats').innerHTML=[[Math.round(tot).toLocaleString('hu-HU')+' $','befektetve most ('+Math.round(tot/110)+'%)'],[Math.round(totA).toLocaleString('hu-HU')+' $','ha minden függő teljesül ('+Math.round(totA/110)+'%)'],['8 800 $','befektetési plafon (80%)'],['11 000 $','kereskedési tőke']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
     var closed=TRADES.filter(function(r){return r.status==='closed'&&r.ret!=null});
     var wins=closed.filter(function(r){return r.ret>0}).length;
     var avg=closed.length?closed.reduce(function(a,r){return a+r.ret},0)/closed.length:null;
