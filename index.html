@@ -570,19 +570,19 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
   // ---- nyílt pozíciónapló (frissítés: csak ezt a listát kell bővíteni)
   var TRADES=[
     {t:'RBLX',name:'Roblox',dir:'Long 2x',open:'2026.09.14.',qty:'2,203 db',entry:'51,07 $',close:'53,82 $ (10.28.)',ret:10.75,status:'closed',asof:null},
-    {t:'TSM',name:'Taiwan Semiconductor',dir:'Long',open:'2026.11.09.',qty:'3 db',entry:'382,55 $ (átlag)',close:null,ret:-4.49,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
-    {t:'NVDA',name:'NVIDIA',dir:'Long',open:'2026.11.09.',qty:'6 db',entry:'162,48 $ (átlag)',close:null,ret:-6.11,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
-    {t:'BNY',name:'BNY Mellon',dir:'Long',open:'2026.11.09.',qty:'4 db',entry:'151,79 $',close:null,ret:-2.31,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
-    {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,ret:2.16,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
-    {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:null,ret:5.61,status:'open',asof:'11.30. NY záró, Yahoo Finance'}
+    {t:'TSM',name:'Taiwan Semiconductor',dir:'Long',open:'2026.11.09.',qty:'3 db',entry:'382,55 $ (átlag)',close:null,target:'420,80 $',ret:-4.49,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
+    {t:'NVDA',name:'NVIDIA',dir:'Long',open:'2026.11.09.',qty:'6 db',entry:'162,48 $ (átlag)',close:null,target:'178,73 $',ret:-6.11,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
+    {t:'BNY',name:'BNY Mellon',dir:'Long',open:'2026.11.09.',qty:'4 db',entry:'151,79 $',close:null,target:'166,97 $',ret:-2.31,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
+    {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,target:'3,06 $',ret:2.16,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
+    {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:null,target:'269,62 $',ret:5.61,status:'open',asof:'11.30. NY záró, Yahoo Finance'}
   ];
   // ---- függő megbízások (limit, még nem teljesült) – asof: Revolut, 2026.12.01. 10:51
   var PENDING=[
-    {t:'GOOGL',name:'Alphabet',side:'Vétel',qty:'2 db',px:'294 $',val:588,sec:'Kommunikáció'},
-    {t:'JPM',name:'JPMorgan Chase',side:'Vétel',qty:'2 db',px:'323 $',val:646,sec:'Pénzügy'},
-    {t:'PNC',name:'PNC Financial',side:'Vétel',qty:'2 db',px:'211 $',val:422,sec:'Pénzügy'},
-    {t:'PM',name:'Philip Morris',side:'Vétel',qty:'3 db',px:'177 $',val:531,sec:'Alapvető fogyasztás'},
-    {t:'PFE',name:'Pfizer',side:'Vétel',qty:'20 db',px:'27 $',val:540,sec:'Egészségügy'},
+    {t:'GOOGL',name:'Alphabet',side:'Vétel',qty:'2 db',px:'294 $',val:588,target:'323,40 $',sec:'Kommunikáció'},
+    {t:'JPM',name:'JPMorgan Chase',side:'Vétel',qty:'2 db',px:'323 $',val:646,target:'355,30 $',sec:'Pénzügy'},
+    {t:'PNC',name:'PNC Financial',side:'Vétel',qty:'2 db',px:'211 $',val:422,target:'232,10 $',sec:'Pénzügy'},
+    {t:'PM',name:'Philip Morris',side:'Vétel',qty:'3 db',px:'177 $',val:531,target:'194,70 $',sec:'Alapvető fogyasztás'},
+    {t:'PFE',name:'Pfizer',side:'Vétel',qty:'20 db',px:'27 $',val:540,target:'29,70 $',sec:'Egészségügy'},
     {t:'NUE',name:'Nucor',side:'Eladás (célár)',qty:'2 db',px:'271 $',val:-525,sec:'Alapanyag'},
     {t:'ABEV',name:'Ambev',side:'Eladás (célár)',qty:'100 db',px:'3,10 $',val:-284,sec:'Alapvető fogyasztás'}
   ];
@@ -591,11 +591,11 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
   var tb=document.getElementById('trades');
   if(tb){TRADES.forEach(function(r){var tr=document.createElement('tr');
     var ret=r.ret==null?'–':'<span class="'+(r.ret>=0?'pos':'neg')+'">'+(r.ret>=0?'+':'')+r.ret.toFixed(2).replace('.',',')+'%</span>'+(r.status==='open'&&r.asof?' <span class="vd mono">('+r.asof+')</span>':'');
-    tr.innerHTML='<td><b>'+r.t+'</b><br><span class="vd">'+r.name+'</span></td><td>'+r.dir+'</td><td class="mono">'+r.open+'</td><td class="mono">'+r.qty+'</td><td class="mono">'+(r.entry||'–')+'</td><td class="mono">'+(r.close||'–')+'</td><td class="mono">'+ret+'</td><td><span class="chip '+r.status+'">'+(r.status==='open'?'nyitott':'zárt')+'</span></td>';
+    tr.innerHTML='<td><b>'+r.t+'</b><br><span class="vd">'+r.name+'</span></td><td>'+r.dir+'</td><td class="mono">'+r.open+'</td><td class="mono">'+r.qty+'</td><td class="mono">'+(r.entry||'–')+'</td><td class="mono">'+(r.close||(r.target?'<span class="vd">célár</span> '+r.target:'–'))+'</td><td class="mono">'+ret+'</td><td><span class="chip '+r.status+'">'+(r.status==='open'?'nyitott':'zárt')+'</span></td>';
     tb.appendChild(tr);});
-    var g=document.createElement('tr');g.className='grp';g.innerHTML='<td colspan="8">Függő megbízások · limit, még nem teljesült (Revolut, 12.01.)</td>';tb.appendChild(g);
+    var g=document.createElement('tr');g.className='grp';g.innerHTML='<td colspan="8">Függő megbízások · limit, még nem teljesült (Revolut, 12.01.) · célár: +10% a belépőtől · JPM és PNC közül csak az első teljesülő marad</td>';tb.appendChild(g);
     PENDING.forEach(function(r){var tr=document.createElement('tr');
-      tr.innerHTML='<td><b>'+r.t+'</b><br><span class="vd">'+r.name+'</span></td><td>'+r.side+'</td><td class="mono">–</td><td class="mono">'+r.qty+'</td><td class="mono">'+(r.side==='Vétel'?r.px:'–')+'</td><td class="mono">'+(r.side==='Vétel'?'–':r.px)+'</td><td class="mono">–</td><td><span class="chip pending">függő</span></td>';tb.appendChild(tr);});
+      tr.innerHTML='<td><b>'+r.t+'</b><br><span class="vd">'+r.name+'</span></td><td>'+r.side+'</td><td class="mono">–</td><td class="mono">'+r.qty+'</td><td class="mono">'+(r.side==='Vétel'?r.px:'–')+'</td><td class="mono">'+(r.side==='Vétel'?(r.target?'<span class="vd">célár</span> '+r.target:'–'):r.px)+'</td><td class="mono">–</td><td><span class="chip pending">függő</span></td>';tb.appendChild(tr);});
     var S={};function add(sec){return S[sec]=S[sec]||{open:[],pend:[],now:0,after:0};}
     Object.keys(OPENVAL).forEach(function(k){var o=add(OPENVAL[k][1]);o.open.push(k);o.now+=OPENVAL[k][0];o.after+=OPENVAL[k][0];});
     PENDING.forEach(function(p){var o=add(p.sec);o.pend.push(p.t+(p.val<0?' (elad)':''));o.after+=p.val;});
