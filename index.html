@@ -360,7 +360,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
       <span><b>EKB</b> dec. 17. <i>· a piac 25 bp emelést áraz</i></span>
       <span><b>BNY</b> cél 166,97 $ <i>· +10%</i></span>
       <span><b>ABEV</b> cél 3,06 $ <i>· +10%</i></span>
-      <span><b>NUE</b> cél 269,62 $ <i>· +10% · alávétel 236,60 $</i></span>
+      <span><b>NUE</b> zárva 269,49 $ <i>· +9,46% · 12.01.</i></span>
       <span><b>BTC</b> 59 075 forduló pont <i>· 63 200 / 65 600 fent · 55 000 lent</i></span>
       <span><b>NVDA</b> cél 178,73 $ <i>· +10% · alávétel 148,72 $</i></span>
       <span><b>TSM</b> cél 420,80 $ <i>· +10% · rávétel 364,16 $</i></span>
@@ -369,7 +369,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
       <span><b>EKB</b> dec. 17. <i>· a piac 25 bp emelést áraz</i></span>
       <span><b>BNY</b> cél 166,97 $ <i>· +10%</i></span>
       <span><b>ABEV</b> cél 3,06 $ <i>· +10%</i></span>
-      <span><b>NUE</b> cél 269,62 $ <i>· +10% · alávétel 236,60 $</i></span>
+      <span><b>NUE</b> zárva 269,49 $ <i>· +9,46% · 12.01.</i></span>
     </div>
   </div>
 
@@ -576,7 +576,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     {t:'NVDA',name:'NVIDIA',dir:'Long',open:'2026.11.09.',qty:'6 db',entry:'162,48 $ (átlag)',close:null,target:'178,73 $',ret:-6.11,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
     {t:'BNY',name:'BNY Mellon',dir:'Long',open:'2026.11.09.',qty:'4 db',entry:'151,79 $',close:null,target:'166,97 $',ret:-2.31,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
     {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,target:'3,06 $',ret:2.16,status:'open',asof:'11.30. NY záró, Yahoo Finance'},
-    {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:null,target:'269,62 $',ret:5.61,status:'open',asof:'11.30. NY záró, Yahoo Finance'}
+    {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:'269,49 $ (12.01.)',ret:9.46,status:'closed',asof:null}
   ];
   // ---- függő megbízások (limit, még nem teljesült) – asof: Revolut, 2026.12.01. 10:51
   var PENDING=[
@@ -585,11 +585,10 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     {t:'PNC',name:'PNC Financial',side:'Vétel',qty:'2 db',px:'211 $',val:422,target:'232,10 $',sec:'Pénzügy'},
     {t:'PM',name:'Philip Morris',side:'Vétel',qty:'3 db',px:'177 $',val:531,target:'194,70 $',sec:'Alapvető fogyasztás'},
     {t:'PFE',name:'Pfizer',side:'Vétel',qty:'20 db',px:'27 $',val:540,target:'29,70 $',sec:'Egészségügy'},
-    {t:'NUE',name:'Nucor',side:'Eladás (célár)',qty:'2 db',px:'271 $',val:-525,sec:'Alapanyag'},
     {t:'ABEV',name:'Ambev',side:'Eladás (célár)',qty:'100 db',px:'3,10 $',val:-284,sec:'Alapvető fogyasztás'}
   ];
   // nyitott pozíciók értéke (11.30. NY záró) és szektora
-  var OPENVAL={TSM:[1096,'Félvezető / AI-chip'],NVDA:[915,'Félvezető / AI-chip'],BNY:[593,'Pénzügy'],ABEV:[284,'Alapvető fogyasztás'],NUE:[525,'Alapanyag']};
+  var OPENVAL={TSM:[1096,'Félvezető / AI-chip'],NVDA:[915,'Félvezető / AI-chip'],BNY:[593,'Pénzügy'],ABEV:[284,'Alapvető fogyasztás']};
   var tb=document.getElementById('trades');
   if(tb){TRADES.forEach(function(r){var tr=document.createElement('tr');
     var ret=r.ret==null?'–':'<span class="'+(r.ret>=0?'pos':'neg')+'">'+(r.ret>=0?'+':'')+r.ret.toFixed(2).replace('.',',')+'%</span>'+(r.status==='open'&&r.asof?' <span class="vd mono">('+r.asof+')</span>':'');
