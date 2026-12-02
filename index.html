@@ -587,8 +587,8 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     {t:'PFE',name:'Pfizer',side:'Vétel',qty:'20 db',px:'27 $',val:540,target:'29,70 $',sec:'Egészségügy'},
     {t:'ABEV',name:'Ambev',side:'Eladás (célár)',qty:'100 db',px:'3,10 $',val:-284,sec:'Alapvető fogyasztás'}
   ];
-  // nyitott pozíciók értéke (11.30. NY záró) és szektora
-  var OPENVAL={TSM:[1096,'Félvezető / AI-chip'],NVDA:[915,'Félvezető / AI-chip'],BNY:[593,'Pénzügy'],ABEV:[284,'Alapvető fogyasztás']};
+  // nyitott pozíciók értéke (12.01. NY záró) és szektora
+  var OPENVAL={TSM:[1135,'Félvezető / AI-chip'],NVDA:[940,'Félvezető / AI-chip'],BNY:[604,'Pénzügy'],ABEV:[276,'Alapvető fogyasztás']};
   var tb=document.getElementById('trades');
   if(tb){TRADES.forEach(function(r){var tr=document.createElement('tr');
     var ret=r.ret==null?'–':'<span class="'+(r.ret>=0?'pos':'neg')+'">'+(r.ret>=0?'+':'')+r.ret.toFixed(2).replace('.',',')+'%</span>'+(r.status==='open'&&r.asof?' <span class="vd mono">('+r.asof+')</span>':'');
