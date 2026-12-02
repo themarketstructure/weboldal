@@ -465,7 +465,10 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
       <div class="tablewrap"><table class="sect"><thead><tr><th>Szektor</th><th>Nyitott</th><th>Függő</th><th>Érték most</th><th>Ha minden teljesül</th><th>Keret (2 750 $)</th><th>Állapot</th></tr></thead><tbody id="sectors"></tbody></table></div>
       <div class="stats" id="sumstats" style="margin-top:16px"></div>
       <div class="stats" id="rulestats" style="margin-top:12px"></div>
-      <p class="fine" style="margin-top:8px">Két szabály a szektorkorlát mellett: a pozíciók legalább harmada defenzív szektorban legyen (alapvető fogyasztás, egészségügy, közmű), és egy témából (pl. AI: chip, internet, szoftver) legfeljebb 2 pozíció lehet.</p>
+      <p class="fine" style="margin-top:8px">Két szabály a szektorkorlát mellett: a pozíciók legalább harmada defenzív szektorban legyen (alapvető fogyasztás, egészségügy, közmű), és egy témából (pl. AI: chip, internet, szoftver) legfeljebb 2 pozíció lehet. A „ha minden teljesül” oszlopban a JPM és a PNC közül csak egy számít, mert az első teljesülő marad.</p>
+      <div class="sec-head" style="margin-top:40px"><p class="eyebrow">Szektor-körforgás · mind a 11 szektor</p><h3>Merre áramlik a pénz, és hol vagyunk mi</h3><p>Az amerikai részvénypiac 11 szektora a szektor-ETF-ek teljesítménye alapján, az S&P 500-hoz (SPY) mérve. A fázis a 3 hónapos és az 1 hónapos teljesítményből jön, a 11 szektor középértékéhez (mediánjához) mérve: vezető → gyengülő → lemaradó → javuló, és körbe. Mi a vezető és a javuló szektorokban keresünk új pozíciót, a defenzív arányt pedig mindig tartjuk.</p></div>
+      <div class="tablewrap"><table class="sect"><thead><tr><th>Szektor</th><th>ETF</th><th>1 hét</th><th>1 hónap</th><th>3 hónap</th><th>vs. S&amp;P (1 hó)</th><th>Fázis</th><th>Nálunk</th></tr></thead><tbody id="secrot"></tbody></table></div>
+      <p class="fine" style="margin-top:8px" id="secrot_asof"></p>
     </div>
   </section>
 
@@ -626,6 +629,29 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     var avg=closed.length?closed.reduce(function(a,r){return a+r.ret},0)/closed.length:null;
     var st=[[TRADES.length,'pozíció összesen'],[TRADES.filter(function(r){return r.status==='open'}).length,'nyitott'],[closed.length?Math.round(wins/closed.length*100)+'%':'–','nyerő arány (zártak)'],[avg==null?'–':(avg>=0?'+':'')+avg.toFixed(1).replace('.',',')+'%','átlagos eredmény (zártak)']];
     document.getElementById('stats').innerHTML=st.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');}
+  // ---- szektor-körforgás (frissítés: csak a SECROT-ot és az asof-ot kell átírni; forrás: Yahoo Finance, napi záró)
+  var SECROT_ASOF='2026.12.03. NY záró · forrás: Yahoo Finance (szektor-ETF-ek, SPY)';
+  var SPY={w1:3.1,m1:-2.0,m3:-4.4};
+  var SECROT=[
+    ['Technológia','XLK',7.3,-5.3,-10.2],['Kommunikáció','XLC',3.1,7.1,-4.2],['Nem alapvető fogyasztás','XLY',2.8,2.9,3.7],
+    ['Pénzügy','XLF',0.2,-1.0,-3.3],['Ipar','XLI',5.7,0.6,-1.3],['Alapanyag','XLB',1.9,-0.7,-0.8],['Energia','XLE',3.2,-5.8,-2.8],
+    ['Egészségügy','XLV',-0.6,-0.8,5.3],['Alapvető fogyasztás','XLP',-0.7,3.1,7.6],['Közmű','XLU',2.4,2.8,3.8],['Ingatlan','XLRE',0.1,0.5,-0.8]];
+  var MAPSEC={'Félvezető / AI-chip':'Technológia'};
+  var rb=document.getElementById('secrot');
+  if(rb){var ours={};
+    Object.keys(OPENVAL).forEach(function(k){var s2=MAPSEC[OPENVAL[k][1]]||OPENVAL[k][1];(ours[s2]=ours[s2]||[]).push(k)});
+    PENDING.forEach(function(p){if(p.val>0){var s2=MAPSEC[p.sec]||p.sec;(ours[s2]=ours[s2]||[]).push(p.t+' (függő)')}});
+    var f=function(v){return '<span class="'+(v>=0?'pos':'neg')+'">'+(v>=0?'+':'')+v.toFixed(1).replace('.',',')+'%</span>'};
+    var DEFS=['Egészségügy','Alapvető fogyasztás','Közmű'];
+    var med=function(a){a=a.slice().sort(function(x,y){return x-y});return a[Math.floor(a.length/2)]};
+    var M1=med(SECROT.map(function(r){return r[3]})),M3=med(SECROT.map(function(r){return r[4]}));
+    SECROT.map(function(r){var rel1=r[3]-SPY.m1,q1=r[3]-M1,q3=r[4]-M3;
+      var ph=q3>=0?(q1>=0?['vezető','tag-ok']:['gyengülő','']):(q1>=0?['javuló','tag-ok']:['lemaradó','tag-full']);
+      return {r:r,rel1:rel1,ph:ph,score:q1+q3}}).sort(function(a,b){return b.score-a.score}).forEach(function(o){var r=o.r;
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td><b>'+r[0]+'</b>'+(DEFS.indexOf(r[0])>=0?' <span class="vd">defenzív</span>':'')+'</td><td class="mono">'+r[1]+'</td><td class="mono">'+f(r[2])+'</td><td class="mono">'+f(r[3])+'</td><td class="mono">'+f(r[4])+'</td><td class="mono">'+f(o.rel1)+'</td><td><span class="'+o.ph[1]+'">'+o.ph[0]+'</span></td><td class="mono">'+((ours[r[0]]||[]).join(', ')||'–')+'</td>';
+      rb.appendChild(tr);});
+    document.getElementById('secrot_asof').textContent=SECROT_ASOF+'. A fázis szabályalapú besorolás, nem előrejelzés. Nem befektetési tanács.';}
   // ---- értékelések (valódi Google/Facebook értékelésekből töltjük fel)
   var REVIEWS=[];
   var rv=document.getElementById('reviews');
