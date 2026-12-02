@@ -72,6 +72,13 @@ button{margin-top:18px;background:var(--green);color:#041004;font-weight:800;bor
     var r = await fetch(u + "/messages/" + encodeURIComponent(id), { method: "DELETE" });
     return { ok: r.status === 204, status: r.status, id: id };
   };
+  // Saját üzenet szövegének javítása (csak Máté jóváhagyásával): await tmsSzerk("makrogazdagsag", "<üzenet-id>", "<új szöveg>")
+  window.tmsSzerk = async function(csatorna, id, szoveg){
+    var u = olvas()[csatorna];
+    if (!JO.test(u || "")) return { ok: false, hiba: "nincs webhook", csatorna: csatorna };
+    var r = await fetch(u + "/messages/" + encodeURIComponent(id), { method: "PATCH", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ content: szoveg, allowed_mentions: { parse: [] } }) });
+    return { ok: r.status === 200, status: r.status, id: id };
+  };
   document.getElementById("f").addEventListener("submit", function(e){
     e.preventDefault();
     var h = olvas(), hiba = [];
