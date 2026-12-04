@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Előcsarnok – The Market Structure</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.webp">
+<style>
+:root{--bg:#060807;--bg-2:#0c110e;--line:#1a241e;--fg:#f2f5f3;--muted:#98a69d;--green:#3CFF3C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#dfe6e1;font-family:Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65;font-size:17px}
+.wrap{max-width:640px;margin:0 auto;padding:48px 16px 80px}
+img{width:96px}
+h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.15;margin:20px 0 10px;color:var(--fg)}
+h1 em{font-style:normal;color:var(--green)}
+.btn{display:block;text-align:center;background:var(--green);color:#041004;font-weight:800;text-decoration:none;border-radius:999px;padding:1em 1.4em;margin:24px 0;font-size:1.1rem}
+.box{background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--green);border-radius:10px;padding:14px 18px;margin:20px 0}
+.muted{color:var(--muted);font-size:.9rem}
+a{color:var(--green)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<img src="logo.webp" alt="The Market Structure">
+
+<div id="ok" hidden>
+<h1>Üdv az <em>Előcsarnokban!</em></h1>
+<p>Ez a The Market Structure ingyenes Discord-része. Minden héten itt rakom ki a heti térképet, vagyis hogy milyen szinteket figyelek BTC-n és S&amp;P-n. Itt kérdezhetsz is tőlem.</p>
+<a class="btn" id="go" href="#">Belépek az Előcsarnokba</a>
+<div class="box">A meghívód eddig érvényes: <b id="until"></b>.</div>
+<p class="muted">Ha még nincs Discord-fiókod, a Discord pár perc alatt létrehozza veled.</p>
+</div>
+
+<div id="exp" hidden>
+<h1>Ez a meghívó <em>lejárt.</em></h1>
+<p>Az Előcsarnok meghívói csak néhány napig élnek. Ha szeretnél bejönni, válaszolj egy rövid „Kérek meghívót” üzenettel bármelyik levelemre, vagy írj a <b>hello@themarketstructure.hu</b> címre, és küldök újat.</p>
+</div>
+
+<div id="soon" hidden>
+<h1>Az Előcsarnok <em>hamarosan nyit.</em></h1>
+<p>Még az utolsó simításokat végezzük. Nézz vissza egy kicsit később.</p>
+</div>
+
+<p class="muted" style="margin-top:40px">Nem befektetési tanács. Hozamot nem ígérünk.</p>
+</div>
+<script>
+// Előcsarnok-meghívó (2026-12-04). A levélben a link: elocsarnok.html?exp=ÉÉÉÉHHNN (a lejárat napja, Budapest, a nap végéig érvényes).
+// Az exp értéket a MailerLite 9. levélben naponta frissíti a csapat (a kiküldés napja + 3 nap).
+var INVITE=''; // ide jön Máté állandó Discord-meghívója a Vendég szerephez
+(function(){
+  var q=new URLSearchParams(location.search).get('exp')||'';
+  var m=/^(\d{4})(\d{2})(\d{2})$/.exec(q);
+  var show=function(id){document.getElementById(id).hidden=false};
+  if(!INVITE){show('soon');return;}
+  if(!m){show('exp');return;}
+  // lejárat: a megadott nap 23:59:59, budapesti idő (UTC+1, nyáron +2 – a különbség legfeljebb 1 óra)
+  var end=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],22,59,59));
+  if(Date.now()>end.getTime()){show('exp');return;}
+  document.getElementById('go').href=INVITE;
+  document.getElementById('until').textContent=m[1]+'.'+m[2]+'.'+m[3]+'. éjfél';
+  show('ok');
+})();
+</script>
+</body>
+</html>
