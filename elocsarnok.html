@@ -46,20 +46,28 @@ a{color:var(--green)}
 <p class="muted" style="margin-top:40px">Nem befektetési tanács. Hozamot nem ígérünk.</p>
 </div>
 <script>
-// Előcsarnok-meghívó (2026-12-04). A levélben a link: elocsarnok.html?exp=ÉÉÉÉHHNN (a lejárat napja, Budapest, a nap végéig érvényes).
-// Az exp értéket a MailerLite 9. levélben naponta frissíti a csapat (a kiküldés napja + 3 nap).
+// Előcsarnok-meghívó (2026-12-04). Két mód:
+//  ?exp=ÉÉÉÉHHNN  fix lejárat (egyszeri kampánylevél), a nap végéig érvényes, Budapest
+//  ?nap=3         a 9. automata levél: az első kattintástól számított 3 nap (böngészőnként megjegyezve)
 var INVITE='https://discord.gg/aRUyXQV5c'; // #előszoba, LEJÁR: 2027.01.03. 12:37 – előtte cserélni!
 (function(){
-  var q=new URLSearchParams(location.search).get('exp')||'';
-  var m=/^(\d{4})(\d{2})(\d{2})$/.exec(q);
+  var P=new URLSearchParams(location.search);
   var show=function(id){document.getElementById(id).hidden=false};
   if(!INVITE){show('soon');return;}
-  if(!m){show('exp');return;}
-  // lejárat: a megadott nap 23:59:59, budapesti idő (UTC+1, nyáron +2 – a különbség legfeljebb 1 óra)
-  var end=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],22,59,59));
-  if(Date.now()>end.getTime()){show('exp');return;}
+  var end=null, m=/^(\d{4})(\d{2})(\d{2})$/.exec(P.get('exp')||'');
+  if(m){end=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],22,59,59));}
+  else{
+    var n=parseInt(P.get('nap')||'',10);
+    if(n>0&&n<15){
+      var first=Date.now();
+      try{var v=+localStorage.getItem('tms_elocsarnok_elso');if(v>0)first=v;else localStorage.setItem('tms_elocsarnok_elso',String(first));}catch(e){}
+      end=new Date(first+n*86400000);
+    }
+  }
+  if(!end||Date.now()>end.getTime()){show('exp');return;}
   document.getElementById('go').href=INVITE;
-  document.getElementById('until').textContent=m[1]+'.'+m[2]+'.'+m[3]+'. éjfél';
+  var f=new Intl.DateTimeFormat('hu-HU',{timeZone:'Europe/Budapest',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('until').textContent=m?(m[1]+'.'+m[2]+'.'+m[3]+'. éjfél'):f.format(end);
   show('ok');
 })();
 </script>
