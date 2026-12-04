@@ -31,12 +31,16 @@ button{margin-top:18px;background:var(--green);color:#041004;font-weight:800;bor
 <input id="makrogazdagsag" type="password" autocomplete="off" placeholder="beállítva: hagyd üresen, ha nem változik">
 <label for="axentiq">Axentiq-csatorna webhook</label>
 <input id="axentiq" type="password" autocomplete="off" placeholder="beállítva: hagyd üresen, ha nem változik">
+<label for="napiterv">#napi-terv webhook (fizetős)</label>
+<input id="napiterv" type="password" autocomplete="off" placeholder="beállítva: hagyd üresen, ha nem változik">
+<label for="hetiterkep">#heti-térkép webhook (ingyenes)</label>
+<input id="hetiterkep" type="password" autocomplete="off" placeholder="beállítva: hagyd üresen, ha nem változik">
 <button type="submit">Mentés ebbe a böngészőbe</button>
 </form>
 </div>
 <script>
 (function(){
-  var K = "tms_webhooks", CS = ["bejelentesek", "makrogazdagsag", "axentiq"], JO = /^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w-]+$/;
+  var K = "tms_webhooks", CS = ["bejelentesek", "makrogazdagsag", "axentiq", "napiterv", "hetiterkep"], JO = /^https:\/\/discord\.com\/api\/webhooks\/\d+\/[\w-]+$/;
   function olvas(){ try { return JSON.parse(localStorage.getItem(K) || "{}"); } catch(e) { return {}; } }
   function allapot(){ var h = olvas(), o = {}; CS.forEach(function(c){ o[c] = JO.test(h[c] || ""); }); return o; }
   function mutat(){
@@ -53,6 +57,15 @@ button{margin-top:18px;background:var(--green);color:#041004;font-weight:800;bor
   }
   // Az ütemezett körök ezt hívják: await tmsKuld("bejelentesek", szoveg) -> {ok, ids, csatorna} vagy {ok:false, hiba}
   window.tmsAllapot = allapot;
+  // Vágólapról menti a webhookot (a Discord „Webhook URL másolása” gombja után), a linket nem adja vissza, csak hogy sikerült-e.
+  window.tmsVagolapbol = async function(csatorna){
+    if (CS.indexOf(csatorna) < 0) return { ok: false, hiba: "ismeretlen csatorna" };
+    var t = "";
+    try { t = (await navigator.clipboard.readText()).trim(); } catch(e) { return { ok: false, hiba: "a vágólap nem olvasható" }; }
+    if (!JO.test(t)) return { ok: false, hiba: "a vágólapon nem webhook-link van" };
+    var h = olvas(); h[csatorna] = t; localStorage.setItem(K, JSON.stringify(h)); mutat();
+    return { ok: true, csatorna: csatorna };
+  };
   window.tmsKuld = async function(csatorna, szoveg){
     var u = olvas()[csatorna];
     if (!JO.test(u || "")) return { ok: false, hiba: "nincs webhook ehhez a csatornához ebben a böngészőben", csatorna: csatorna };
