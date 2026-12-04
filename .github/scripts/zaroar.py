@@ -13,9 +13,12 @@ def zaro(t):
     j = json.load(urllib.request.urlopen(r, timeout=30))["chart"]["result"][0]
     m = j["meta"]; ts = j["timestamp"]; c = j["indicators"]["quote"][0]["close"]
     # a mai gyertya csak zárás után számít: ha a piac még nyitva (regularMarketTime < a mai zárás), az utolsó előtti
-    nap = [(dt.datetime.utcfromtimestamp(a).date(), b) for a, b in zip(ts, c) if b is not None]
-    zar = m.get("currentTradingPeriod", {}).get("regular", {}).get("end")
-    if zar and m.get("regularMarketTime", 0) < zar and len(nap) > 1: nap = nap[:-1]
+    # 2026-12-04 javítás: a currentTradingPeriod-alapú szűrés éjjel (késő futásnál) a már lezárt napot is eldobta,
+    # és a táblát egy nappal visszaírta. Most: New York-i idő szerint döntünk. A mai gyertya csak 16:05 ET után számít.
+    ny = dt.timezone(dt.timedelta(seconds=m.get("gmtoffset", -18000)))
+    most = dt.datetime.now(ny)
+    nap = [(dt.datetime.fromtimestamp(a, ny).date(), b) for a, b in zip(ts, c) if b is not None]
+    if nap and nap[-1][0] == most.date() and (most.hour, most.minute) < (16, 5) and len(nap) > 1: nap = nap[:-1]
     return nap[-1]
 valt = []; datumok = set()
 def csere(mt):
@@ -25,6 +28,9 @@ def csere(mt):
     belepo = float(num.group(1).replace(" ", "").replace(",", "."))
     try: nap, ar = zaro(t)
     except Exception as e: print("hiba", t, e); return mt.group(0)
+    regi = re.search(r"asof:'(\d\d)\.(\d\d)\.", mt.group(0))
+    if regi and (nap.month, nap.day) < (int(regi.group(1)), int(regi.group(2))) and not (nap.month == 1 and int(regi.group(1)) == 12):
+        print("kihagyva (régebbi nap, mint ami már fent van)", t, nap); return mt.group(0)
     datumok.add(nap); ret = round((ar / belepo - 1) * 100, 2)
     valt.append(f"{t} {ar:.2f} {ret:+.2f}%")
     x = re.sub(r"ret:(-?[\d.]+|null),", f"ret:{ret},", mt.group(0))
