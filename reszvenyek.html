@@ -336,17 +336,17 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
   // ---- nyílt pozíciónapló (frissítés: csak ezt a listát kell bővíteni)
   var TRADES=[
     {t:'RBLX',name:'Roblox',dir:'Long 2x',open:'2026.09.14.',qty:'2,203 db',entry:'51,07 $',close:'53,82 $ (10.28.)',ret:10.75,status:'closed',asof:null},
-    {t:'TSM',name:'Taiwan Semiconductor',dir:'Long',open:'2026.11.09.',qty:'3 db',entry:'382,55 $ (átlag)',close:null,target:'420,80 $',ret:-10.81,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'NVDA',name:'NVIDIA',dir:'Long',open:'2026.11.09.',qty:'6 db',entry:'162,48 $ (átlag)',close:null,target:'178,73 $',ret:-18.25,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'BNY',name:'BNY Mellon',dir:'Long',open:'2026.11.09.',qty:'4 db',entry:'151,79 $',close:null,target:'166,97 $',ret:-6.17,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,target:'3,06 $',ret:-0.18,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
+    {t:'TSM',name:'Taiwan Semiconductor',dir:'Long',open:'2026.11.09.',qty:'3 db',entry:'382,55 $ (átlag)',close:null,target:'420,80 $',ret:-15.23,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'NVDA',name:'NVIDIA',dir:'Long',open:'2026.11.09.',qty:'6 db',entry:'162,48 $ (átlag)',close:null,target:'178,73 $',ret:-22.72,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'BNY',name:'BNY Mellon',dir:'Long',open:'2026.11.09.',qty:'4 db',entry:'151,79 $',close:null,target:'166,97 $',ret:-7.81,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'ABEV',name:'Ambev',dir:'Long',open:'2026.11.09.',qty:'100 db',entry:'2,78 $',close:null,target:'3,06 $',ret:-4.68,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
     {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:'269,49 $ (12.01.)',ret:9.46,status:'closed',asof:null},
-    {t:'JPM',name:'JPMorgan Chase',dir:'Long',open:'2026.12.02.',qty:'3 db',entry:'329,59 $',close:null,target:'362,55 $',ret:-5.13,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'XOM',name:'Exxon Mobil',dir:'Long',open:'2026.12.02.',qty:'4 db',entry:'164,08 $',close:null,target:'180,49 $',ret:-0.48,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'GOOGL',name:'Alphabet',dir:'Long',open:'2026.12.02.',qty:'2 db',entry:'293,83 $',close:null,target:'323,21 $',ret:-3.84,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'DAL',name:'Delta Air Lines',dir:'Long',open:'2026.12.04.',qty:'6 db',entry:'83,15 $',close:null,target:'91,47 $',ret:-1.2,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'MRK',name:'Merck',dir:'Long',open:'2026.12.04.',qty:'4 db',entry:'144,68 $',close:null,target:'159,15 $',ret:-1.89,status:'open',asof:'12.09. NY záró, Yahoo Finance'},
-    {t:'LEN',name:'Lennar',dir:'Long',open:'2026.12.04.',qty:'7 db',entry:'79,73 $',close:null,target:'87,70 $',ret:-0.66,status:'open',asof:'12.09. NY záró, Yahoo Finance'}
+    {t:'JPM',name:'JPMorgan Chase',dir:'Long',open:'2026.12.02.',qty:'3 db',entry:'329,59 $',close:null,target:'362,55 $',ret:-8.02,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'XOM',name:'Exxon Mobil',dir:'Long',open:'2026.12.02.',qty:'4 db',entry:'164,08 $',close:null,target:'180,49 $',ret:-1.87,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'GOOGL',name:'Alphabet',dir:'Long',open:'2026.12.02.',qty:'2 db',entry:'293,83 $',close:null,target:'323,21 $',ret:-7.44,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'DAL',name:'Delta Air Lines',dir:'Long',open:'2026.12.04.',qty:'6 db',entry:'83,15 $',close:null,target:'91,47 $',ret:-3.58,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'MRK',name:'Merck',dir:'Long',open:'2026.12.04.',qty:'4 db',entry:'144,68 $',close:null,target:'159,15 $',ret:-3.6,status:'open',asof:'12.10. NY záró, Yahoo Finance'},
+    {t:'LEN',name:'Lennar',dir:'Long',open:'2026.12.04.',qty:'7 db',entry:'79,73 $',close:null,target:'87,70 $',ret:-4.89,status:'open',asof:'12.10. NY záró, Yahoo Finance'}
   ];
   // ---- függő megbízások (limit, még nem teljesült) – asof: Revolut, 2026.12.04. (PFE, PM visszavonva)
   var PENDING=[];
@@ -405,12 +405,12 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     var st=[[TRADES.length,'pozíció összesen'],[TRADES.filter(function(r){return r.status==='open'}).length,'nyitott'],[closed.length?Math.round(wins/closed.length*100)+'%':'–','nyerő arány (zártak)'],[avg==null?'–':(avg>=0?'+':'')+avg.toFixed(1).replace('.',',')+'%','átlagos eredmény (zártak)']];
     document.getElementById('stats').innerHTML=st.map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');}
   // ---- szektor-körforgás (frissítés: csak a SECROT-ot és az asof-ot kell átírni; forrás: Yahoo Finance, napi záró)
-  var SECROT_ASOF='2026.12.08. NY záró · forrás: Yahoo Finance (szektor-ETF-ek, SPY)';
-  var SPY={w1:-2.0,m1:-1.5,m3:-5.0};
+  var SECROT_ASOF='2026.12.10. NY záró · forrás: Yahoo Finance (szektor-ETF-ek, SPY)';
+  var SPY={w1:-4.8,m1:-6.2,m3:-7.9};
   var SECROT=[
-    ['Technológia','XLK',-3.6,-3.2,-15.1],['Kommunikáció','XLC',0.8,6.7,0.8],['Nem alapvető fogyasztás','XLY',-3.5,-0.3,4.2],
-    ['Pénzügy','XLF',-0.8,-1.4,-1.2],['Ipar','XLI',-1.9,2.5,-2.9],['Alapanyag','XLB',-1.1,-1.6,-0.5],['Energia','XLE',-0.7,1.7,-4.1],
-    ['Egészségügy','XLV',2.4,0.2,11.1],['Alapvető fogyasztás','XLP',1.6,2.1,10.8],['Közmű','XLU',-0.4,1.4,1.8],['Ingatlan','XLRE',1.2,0.2,1.5]];
+    ['Technológia','XLK',-7.7,-8.7,-17.8],['Kommunikáció','XLC',0.8,1.6,-2.7],['Nem alapvető fogyasztás','XLY',-5.3,-5.5,1.2],
+    ['Pénzügy','XLF',-3.4,-6.2,-4.5],['Ipar','XLI',-5.7,-3.7,-5.8],['Alapanyag','XLB',-4.7,-5.9,-2.3],['Energia','XLE',-1.7,-0.7,-5.1],
+    ['Egészségügy','XLV',-1.6,-4.9,8.6],['Alapvető fogyasztás','XLP',-1.9,-1.2,7.8],['Közmű','XLU',-3.9,-1.9,1.2],['Ingatlan','XLRE',-1.2,-2.7,-0.1]];
   var MAPSEC={'Félvezető / AI-chip':'Technológia'};
   var rb=document.getElementById('secrot');
   if(rb){var ours={};
