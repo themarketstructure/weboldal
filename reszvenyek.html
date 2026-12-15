@@ -343,7 +343,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     {t:'NUE',name:'Nucor',dir:'Long',open:'2026.11.20.',qty:'2,02768702 db',entry:'245,11 $',close:'269,49 $ (12.01.)',ret:9.46,status:'closed',asof:null},
     {t:'JPM',name:'JPMorgan Chase',dir:'Long',open:'2026.12.02.',qty:'3 db',entry:'329,59 $',close:null,target:'362,55 $',ret:-10.77,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
     {t:'XOM',name:'Exxon Mobil',dir:'Long',open:'2026.12.02.',qty:'4 db',entry:'164,08 $',close:null,target:'180,49 $',ret:-7.83,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
-    {t:'GOOGL',name:'Alphabet',dir:'Long',open:'2026.12.02.',qty:'2 db',entry:'293,83 $',close:null,target:'323,21 $',ret:-9.27,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
+    {t:'GOOGL',name:'Alphabet',dir:'Long',open:'2026.12.02.',qty:'4 db',entry:'280,91 $ (átlag)',close:null,target:'309,00 $',ret:-5.10,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
     {t:'DAL',name:'Delta Air Lines',dir:'Long',open:'2026.12.04.',qty:'6 db',entry:'83,15 $',close:null,target:'91,47 $',ret:-1.72,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
     {t:'MRK',name:'Merck',dir:'Long',open:'2026.12.04.',qty:'7 db',entry:'141,79 $ (átlag)',close:null,target:'155,97 $',ret:-1.98,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
     {t:'LEN',name:'Lennar',dir:'Long',open:'2026.12.04.',qty:'7 db',entry:'79,73 $',close:null,target:'87,70 $',ret:-8.59,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
@@ -352,7 +352,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
   // ---- függő megbízások (limit, még nem teljesült) – asof: Revolut, 2026.12.04. (PFE, PM visszavonva)
   var PENDING=[];
   // nyitott pozíciók értéke (2026.12.14. NY záró, stockanalysis.com / Yahoo Finance) és szektora
-  var OPENVAL={TSM:[970,'Félvezető / AI-chip'],NVDA:[742,'Félvezető / AI-chip'],BNY:[545,'Pénzügy'],ABEV:[530,'Alapvető fogyasztás'],JPM:[882,'Pénzügy'],XOM:[605,'Energia'],GOOGL:[533,'Kommunikáció'],DAL:[490,'Ipar'],MRK:[973,'Egészségügy'],LEN:[510,'Nem alapvető fogyasztás'],PFE:[540,'Egészségügy']};
+  var OPENVAL={TSM:[970,'Félvezető / AI-chip'],NVDA:[742,'Félvezető / AI-chip'],BNY:[545,'Pénzügy'],ABEV:[530,'Alapvető fogyasztás'],JPM:[882,'Pénzügy'],XOM:[605,'Energia'],GOOGL:[1066,'Kommunikáció'],DAL:[490,'Ipar'],MRK:[973,'Egészségügy'],LEN:[510,'Nem alapvető fogyasztás'],PFE:[540,'Egészségügy']};
   var tb=document.getElementById('trades');
   if(tb){TRADES.forEach(function(r){var tr=document.createElement('tr');
     var ret=r.ret==null?'–':'<span class="'+(r.ret>=0?'pos':'neg')+'">'+(r.ret>=0?'+':'')+r.ret.toFixed(2).replace('.',',')+'%</span>'+(r.status==='open'&&r.asof?' <span class="vd mono">('+r.asof+')</span>':'');
