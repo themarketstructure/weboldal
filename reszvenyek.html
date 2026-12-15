@@ -433,7 +433,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     ['JPM','Pénzügy',13.3,12.7,1.14,18.0,1.03,2.1,'58,83','korrekt','bank: ROE 18%, P/B 2,4'],
     ['XOM','Energia',16.7,11.4,1.01,15.5,0.19,2.6,'49,98','olcsó','gyorsuló profit, alacsony béta'],
     ['TSM','Félvezető',24.2,17.2,null,41.9,1.23,1.3,'69,14','korrekt','45% nettó margin'],
-    ['BNY','Pénzügy',16.2,14.5,0.91,14.9,1.01,1.7,'62,50*','olcsó',''],
+    ['BNY','Pénzügy',16.2,14.5,0.91,14.9,1.01,1.7,'70,34','olcsó',''],
     ['DAL','Ipar',16.7,12.7,0.68,15.9,1.42,1.0,'52,65','olcsó','vékony margin, kerozinár'],
     ['NVDA','Félvezető',14.8,9.5,0.22,117.4,2.32,0.7,'56,75','olcsó','a legnagyobb lengés'],
     ['ABEV','Alapvető fogyasztás',15.7,14.5,null,17.7,0.22,4.4,'62,73','korrekt','defenzív, osztalék'],
@@ -448,7 +448,7 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
       var tr=document.createElement('tr');
       tr.innerHTML='<td><b>'+r[0]+'</b><br><span class="vd">'+r[1]+'</span></td><td class="mono">'+n(r[2],1)+'</td><td class="mono">'+n(r[3],1)+(acc?' <span class="pos">▲</span>':' <span class="neg">▼</span>')+'</td><td class="mono">'+n(r[4],2)+'</td><td class="mono">'+n(r[5],1)+'%</td><td class="mono">'+n(r[6],2)+'</td><td class="mono">'+n(r[7],1)+'%</td><td class="mono">'+(ax>=70?'<span class="tag-ok">'+r[8]+'</span>':r[8])+'</td><td><span class="'+tag+'">'+r[9]+'</span>'+(r[10]?'<br><span class="vd">'+r[10]+'</span>':'')+'</td>';
       fb.appendChild(tr);});
-    document.getElementById('fund_asof').textContent=FUND_ASOF+'. * BNY: a 12.11-i záró szerinti score, mai érték: nincs adat. Nem befektetési tanács.';}
+    document.getElementById('fund_asof').textContent=FUND_ASOF+'. Nem befektetési tanács.';}
 })();
 </script>
 </body>
