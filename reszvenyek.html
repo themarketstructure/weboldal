@@ -346,12 +346,13 @@ footer nav a{text-decoration:none}footer nav a:hover{color:var(--fg)}
     {t:'GOOGL',name:'Alphabet',dir:'Long',open:'2026.12.02.',qty:'2 db',entry:'293,83 $',close:null,target:'323,21 $',ret:-9.27,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
     {t:'DAL',name:'Delta Air Lines',dir:'Long',open:'2026.12.04.',qty:'6 db',entry:'83,15 $',close:null,target:'91,47 $',ret:-1.72,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
     {t:'MRK',name:'Merck',dir:'Long',open:'2026.12.04.',qty:'7 db',entry:'141,79 $ (átlag)',close:null,target:'155,97 $',ret:-1.98,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
-    {t:'LEN',name:'Lennar',dir:'Long',open:'2026.12.04.',qty:'7 db',entry:'79,73 $',close:null,target:'87,70 $',ret:-8.59,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'}
+    {t:'LEN',name:'Lennar',dir:'Long',open:'2026.12.04.',qty:'7 db',entry:'79,73 $',close:null,target:'87,70 $',ret:-8.59,status:'open',asof:'12.14. NY záró, stockanalysis.com / Yahoo Finance'},
+    {t:'PFE',name:'Pfizer',dir:'Long',open:'2026.12.15.',qty:'20 db',entry:'26,99 $',close:null,target:'29,69 $',ret:0.0,status:'open',asof:'12.15. vétel (Revolut, limit 26,99 $)'}
   ];
   // ---- függő megbízások (limit, még nem teljesült) – asof: Revolut, 2026.12.04. (PFE, PM visszavonva)
   var PENDING=[];
   // nyitott pozíciók értéke (2026.12.14. NY záró, stockanalysis.com / Yahoo Finance) és szektora
-  var OPENVAL={TSM:[970,'Félvezető / AI-chip'],NVDA:[742,'Félvezető / AI-chip'],BNY:[545,'Pénzügy'],ABEV:[530,'Alapvető fogyasztás'],JPM:[882,'Pénzügy'],XOM:[605,'Energia'],GOOGL:[533,'Kommunikáció'],DAL:[490,'Ipar'],MRK:[973,'Egészségügy'],LEN:[510,'Nem alapvető fogyasztás']};
+  var OPENVAL={TSM:[970,'Félvezető / AI-chip'],NVDA:[742,'Félvezető / AI-chip'],BNY:[545,'Pénzügy'],ABEV:[530,'Alapvető fogyasztás'],JPM:[882,'Pénzügy'],XOM:[605,'Energia'],GOOGL:[533,'Kommunikáció'],DAL:[490,'Ipar'],MRK:[973,'Egészségügy'],LEN:[510,'Nem alapvető fogyasztás'],PFE:[540,'Egészségügy']};
   var tb=document.getElementById('trades');
   if(tb){TRADES.forEach(function(r){var tr=document.createElement('tr');
     var ret=r.ret==null?'–':'<span class="'+(r.ret>=0?'pos':'neg')+'">'+(r.ret>=0?'+':'')+r.ret.toFixed(2).replace('.',',')+'%</span>'+(r.status==='open'&&r.asof?' <span class="vd mono">('+r.asof+')</span>':'');
